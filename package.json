@@ -1,0 +1,17 @@
+{
+  "name": "mastra-mcp-discovery-status-repro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "repro": "node repro.mjs"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@mastra/core": "1.61.0",
+    "@mastra/mcp": "1.17.1"
+  },
+  "packageManager": "pnpm@11.21.0"
+}
+
