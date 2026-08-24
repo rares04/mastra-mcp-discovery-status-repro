@@ -1,6 +1,6 @@
 # Mastra MCP aggregate discovery HTTP-status reproduction
 
-Minimal reproduction for `@mastra/mcp@1.17.1` dropping an MCP endpoint's numeric HTTP status from aggregate discovery errors.
+Minimal reproduction for [mastra-ai/mastra#22192](https://github.com/mastra-ai/mastra/issues/22192), `@mastra/mcp@1.17.1` dropping an MCP endpoint's numeric HTTP status from aggregate discovery errors.
 
 Mastra's direct HTTP transport correctly recognizes MCP SDK 2 `SdkHttpError.status` when deciding whether to fall back to legacy SSE. The aggregate `list*WithErrors()` path then catches the wrapped error and reduces it to `error.message`. `SdkHttpError.code` is a string SDK code, and its numeric status is stored separately on `status`, so callers receive no machine-readable or textual `503` signal.
 
